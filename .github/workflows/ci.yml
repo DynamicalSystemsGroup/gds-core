@@ -2,11 +2,39 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    branches: [dev, main]
   pull_request:
-    branches: [main]
+    types: [opened, synchronize, reopened, edited]
+    branches: [dev, main]
 
 jobs:
+  branch-target:
+    name: Check PR target
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    permissions: {}
+    steps:
+      - name: Check source and destination
+        env:
+          HEAD_REPO: ${{ github.event.pull_request.head.repo.full_name }}
+        run: |
+          case "$GITHUB_BASE_REF/$GITHUB_HEAD_REF" in
+            main/release/*|main/hotfix/*)
+              if [[ "$HEAD_REPO" != "$GITHUB_REPOSITORY" ]]; then
+                echo "::error::Release and hotfix branches must be in this repository."
+                exit 1
+              fi
+              ;;
+            main/*)
+              echo "::error::Target dev for ordinary changes. Only release/* and hotfix/* target main."
+              exit 1
+              ;;
+            dev/release/*|dev/hotfix/*)
+              echo "::error::Target main, then merge main back into dev."
+              exit 1
+              ;;
+          esac
+
   lint:
     runs-on: ubuntu-latest
     # Lint is advisory — issues surface as PR warning annotations,

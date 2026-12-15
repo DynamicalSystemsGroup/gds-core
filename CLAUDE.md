@@ -163,10 +163,7 @@ Both use the pluggable pattern: `Callable[[T], list[Finding]]`.
 
 ### Branching Workflow
 
-- **`main`** — stable release branch. Only receives merges from `dev`.
-- **`dev`** — integration branch. All feature/fix PRs target `dev` first.
-- Feature branches branch from `dev` and PR back to `dev`.
-- When `dev` is stable and ready for release, merge `dev` → `main`.
+Follow [AGENTS.md](AGENTS.md) and the [branching workflow](CONTRIBUTING.md#branching-workflow). Ordinary changes target `dev`. Only `release/*` and `hotfix/*` target `main`. Merge `main` back into `dev` after each release or hotfix.
 
 ### Key Conventions
 
