@@ -100,7 +100,10 @@ def simulate_native(model: Path, inputs: dict[str, float], config: dict) -> list
         graph.constants[graph.names[name]] != value for name, value in inputs.items()
     ):
         raise ValueError("Imported attributes differ from OpenSysML")
-    simulation = bind(graph, config)
+    return imported_cases(bind(graph, config), inputs, axes)
+
+
+def imported_cases(simulation: Simulation, inputs: dict, axes: dict) -> list[dict]:
     labels = {axis: {inputs[n]: n for n in names} for axis, names in axes.items()}
     cases = []
     for evaluation in sweep(simulation).evaluations:
@@ -122,16 +125,18 @@ def simulate_native(model: Path, inputs: dict[str, float], config: dict) -> list
     return cases
 
 
-def select(inputs: dict[str, float], cases: list[dict]) -> dict:
+def select(
+    inputs: dict[str, float], cases: list[dict], *, gains=GAINS, weather=WEATHER
+) -> dict:
     """Require terminal comfort in every scenario before comparing mean energy."""
-    expected = {(g, a) for g in GAINS for a in WEATHER}
+    expected = {(g, a) for g in gains for a in weather}
     if (
         len(cases) != len(expected)
         or {(c["gain"], c["ambient"]) for c in cases} != expected
     ):
         raise ValueError("Incomplete or duplicate scenario grid")
     designs = []
-    for gain in GAINS:
+    for gain in gains:
         rows = [c for c in cases if c["gain"] == gain]
         errors = [abs(c["finalC"] - inputs["targetC"]) for c in rows]
         designs.append(
@@ -142,7 +147,7 @@ def select(inputs: dict[str, float], cases: list[dict]) -> dict:
                 "failedScenarios": [
                     c["ambient"]
                     for c, error in zip(rows, errors, strict=True)
-                    if error > inputs["toleranceC"]
+                    if not c.get("comfortHolds", error <= inputs["toleranceC"])
                 ],
             }
         )

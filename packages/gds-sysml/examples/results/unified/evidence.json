@@ -1,0 +1,153 @@
+{
+  "source": "unified.sysml",
+  "sourceSHA256": "7a2372210e7053c133705d0b979263187e41516560bfe4be70babe19fde550ac",
+  "versions": {
+    "opensysml": "sysml v0.13.0",
+    "gds-sysml": "0.1.0",
+    "gds-analysis": "0.1.2",
+    "gds-sim": "0.1.0"
+  },
+  "decision": "proposal only",
+  "execution": "unified",
+  "inputs": {
+    "initialC": 17.0,
+    "targetC": 21.0,
+    "toleranceC": 1.5,
+    "stepHours": 0.5,
+    "steps": 12.0,
+    "lossKWPerC": 0.1,
+    "capacityKWhPerC": 2.0,
+    "lowGain": 0.5,
+    "nominalGain": 1.0,
+    "highGain": 2.0,
+    "coldC": 0.0,
+    "mildC": 5.0,
+    "warmC": 10.0
+  },
+  "cases": [
+    {
+      "gain": "lowGain",
+      "ambient": "coldC",
+      "finalC": 17.428879121431912,
+      "energyKWh": 11.214798535719856,
+      "comfortHolds": false
+    },
+    {
+      "gain": "lowGain",
+      "ambient": "mildC",
+      "finalC": 18.14367765715177,
+      "energyKWh": 9.906129428586288,
+      "comfortHolds": false
+    },
+    {
+      "gain": "lowGain",
+      "ambient": "warmC",
+      "finalC": 18.858476192871628,
+      "energyKWh": 8.597460321452713,
+      "comfortHolds": false
+    },
+    {
+      "gain": "nominalGain",
+      "ambient": "coldC",
+      "finalC": 19.046813899746127,
+      "energyKWh": 15.176025272265683,
+      "comfortHolds": false
+    },
+    {
+      "gain": "nominalGain",
+      "ambient": "mildC",
+      "finalC": 19.491773443169198,
+      "energyKWh": 13.257769896671261,
+      "comfortHolds": false
+    },
+    {
+      "gain": "nominalGain",
+      "ambient": "warmC",
+      "finalC": 19.93673298659227,
+      "energyKWh": 11.339514521076863,
+      "comfortHolds": true
+    },
+    {
+      "gain": "highGain",
+      "ambient": "coldC",
+      "finalC": 19.999604228451417,
+      "energyKWh": 17.713531863716987,
+      "comfortHolds": true
+    },
+    {
+      "gain": "highGain",
+      "ambient": "mildC",
+      "finalC": 20.237668056106294,
+      "energyKWh": 15.30984391639295,
+      "comfortHolds": true
+    },
+    {
+      "gain": "highGain",
+      "ambient": "warmC",
+      "finalC": 20.475731883761167,
+      "energyKWh": 12.90615596906888,
+      "comfortHolds": true
+    }
+  ],
+  "requirement": "Thermostat::Comfort",
+  "subject": "Thermostat::room",
+  "experiment": {
+    "steps": "steps",
+    "parameters": {
+      "gain": [
+        "lowGain",
+        "nominalGain",
+        "highGain"
+      ],
+      "ambient": [
+        "coldC",
+        "mildC",
+        "warmC"
+      ]
+    },
+    "states": {
+      "temp": {
+        "initial": 17.0,
+        "next": "NextC"
+      },
+      "energy": {
+        "initial": 0.0,
+        "add": "HeatKWh"
+      }
+    }
+  },
+  "criterion": "Comfort must hold for each weather case, then minimize mean heat input and break ties by lower gain.",
+  "designs": [
+    {
+      "gain": "lowGain",
+      "meanKWh": 9.906129428586285,
+      "worstErrorC": 3.571120878568088,
+      "failedScenarios": [
+        "coldC",
+        "mildC",
+        "warmC"
+      ]
+    },
+    {
+      "gain": "nominalGain",
+      "meanKWh": 13.257769896671268,
+      "worstErrorC": 1.9531861002538733,
+      "failedScenarios": [
+        "coldC",
+        "mildC"
+      ]
+    },
+    {
+      "gain": "highGain",
+      "meanKWh": 15.309843916392941,
+      "worstErrorC": 1.0003957715485825,
+      "failedScenarios": []
+    }
+  ],
+  "recommendation": {
+    "gain": "highGain",
+    "meanKWh": 15.309843916392941,
+    "worstErrorC": 1.0003957715485825,
+    "failedScenarios": []
+  }
+}

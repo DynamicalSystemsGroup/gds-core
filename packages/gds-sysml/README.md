@@ -19,6 +19,38 @@ uv run --package gds-sysml sysml -validate -e 'GDSReview::feasible' \
 
 Choose a new output directory on each run. Only run trusted, self-contained SysML sources. The runner copies the model into a temporary directory so every evaluation uses the same bytes. It never edits the original or pushes changes to a repository.
 
+### Run a single-file experiment
+
+The [unified thermostat](examples/unified.sysml) includes the room state, two
+calculations, candidate gains, weather scenarios and an executable comfort
+requirement. This mode needs no TOML sidecar.
+
+```bash
+uv run --package gds-sysml python -m gds_sysml --unified \
+    packages/gds-sysml/examples/unified.sysml build/unified
+```
+
+The [adapter](gds_sysml/unified.py) builds a partial `GDSSpec` with the room
+entity, state updates and parameter references. GDS runs PSUU locally and
+passes each final temperature to OpenSysML for a `Thermostat::Comfort` verdict
+on an instance of `Thermostat::room`. The requirement receives the simulated
+temperature as an argument. The engine does not replay the room trajectory.
+An unresolved verdict stops the run. A failed verdict rules out that gain
+for the scenario. Inspect [the recorded cases](examples/results/unified/evidence.json)
+and [the proposed change](examples/results/unified/review.sysml).
+
+Try replacing `finalC >= targetC - toleranceC` with `finalC >= 20.5` in a copy.
+No candidate then meets the requirement in every scenario. Change the ordered
+gain list and its multiplicity together to explore another grid.
+
+This is a thermostat-specific convention. SysML owns the numeric inputs,
+ordered scenario lists, calculations and pass condition. Python binds
+`NextC` to the next temperature and adds `HeatKWh` to cumulative energy.
+It requires zero starting energy, weights weather cases equally and ranks
+feasible designs by mean heat input, breaking ties by lower gain. The
+requirement is checked at the final step only. The room state projection
+is separate from the PID wiring example below.
+
 ### Run the same decision with imported calculations
 
 ```bash
