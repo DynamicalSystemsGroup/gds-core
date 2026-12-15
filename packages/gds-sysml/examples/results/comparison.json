@@ -1,0 +1,263 @@
+[
+  {
+    "package": "Battery",
+    "engine": "sysml v0.13.0",
+    "modelSHA256": "55d161a2375c80fee1498a158a368d5d1fd424e495d8f51d637ea4b28d672e87",
+    "mappingSHA256": "cf984193ca2cc06301810b3367cc132c5e27f80bc3816ee0b82837e57d985f5b",
+    "calculations": {
+      "Battery::Delivered": [
+        "charge"
+      ],
+      "Battery::Remaining": [
+        "charge"
+      ],
+      "Battery::Unserved": [
+        "unmet",
+        "charge"
+      ]
+    },
+    "parameters": {},
+    "steps": 5,
+    "maxAbsError": 0.0,
+    "timings": [
+      {
+        "importSeconds": 0.291524,
+        "nativeSeconds": 0.000274,
+        "cliSeconds": 0.197857
+      },
+      {
+        "importSeconds": 0.319734,
+        "nativeSeconds": 8.4e-05,
+        "cliSeconds": 0.219588
+      },
+      {
+        "importSeconds": 0.303397,
+        "nativeSeconds": 9e-05,
+        "cliSeconds": 0.185684
+      }
+    ],
+    "finals": [
+      {
+        "timestep": 5,
+        "substep": 1,
+        "run": 0,
+        "subset": 0,
+        "charge": 0.0,
+        "unmet": 13.0
+      }
+    ]
+  },
+  {
+    "package": "Oscillator",
+    "engine": "sysml v0.13.0",
+    "modelSHA256": "b6e573c7248c58b86a19929ace36fb3926fba97d788b5dc83993f9cc53482f9f",
+    "mappingSHA256": "47ff1f7b4f9289a713e29c5e58a5c27c4628c1095fde372ec6c861fce652dff8",
+    "calculations": {
+      "Oscillator::Speed": [
+        "position",
+        "velocity"
+      ],
+      "Oscillator::Location": [
+        "position",
+        "velocity"
+      ]
+    },
+    "parameters": {},
+    "steps": 24,
+    "maxAbsError": 0.0,
+    "timings": [
+      {
+        "importSeconds": 0.301279,
+        "nativeSeconds": 0.000294,
+        "cliSeconds": 0.8542
+      },
+      {
+        "importSeconds": 0.282467,
+        "nativeSeconds": 0.000282,
+        "cliSeconds": 0.847972
+      },
+      {
+        "importSeconds": 0.288912,
+        "nativeSeconds": 0.000267,
+        "cliSeconds": 0.809021
+      }
+    ],
+    "finals": [
+      {
+        "timestep": 24,
+        "substep": 1,
+        "run": 0,
+        "subset": 0,
+        "position": -0.9989826742478872,
+        "velocity": -0.1394553936195479
+      }
+    ]
+  },
+  {
+    "package": "Tank",
+    "engine": "sysml v0.13.0",
+    "modelSHA256": "5c81af8b442832d0556ad6d2d6c04e3b5ec8bfd8d30acfe595edc7961c328c3f",
+    "mappingSHA256": "e33b56dfa4d0d451ab39af3ad743a309686eb8486d4f428ecb3dc05af92557fe",
+    "calculations": {
+      "Tank::Stored": [
+        "volume"
+      ],
+      "Tank::Spilled": [
+        "volume",
+        "spill"
+      ]
+    },
+    "parameters": {},
+    "steps": 6,
+    "maxAbsError": 0.0,
+    "timings": [
+      {
+        "importSeconds": 0.320474,
+        "nativeSeconds": 0.000126,
+        "cliSeconds": 0.226795
+      },
+      {
+        "importSeconds": 0.305876,
+        "nativeSeconds": 0.000133,
+        "cliSeconds": 0.236948
+      },
+      {
+        "importSeconds": 0.306464,
+        "nativeSeconds": 0.000136,
+        "cliSeconds": 0.244947
+      }
+    ],
+    "finals": [
+      {
+        "timestep": 6,
+        "substep": 1,
+        "run": 0,
+        "subset": 0,
+        "volume": 10.0,
+        "spill": 6.0
+      }
+    ]
+  },
+  {
+    "package": "Thermostat",
+    "engine": "sysml v0.13.0",
+    "modelSHA256": "4375deaf52c464204d3a156945cd8cf807f6e688084a3ef76814277ed08567fd",
+    "mappingSHA256": "a3853f62669d571f726c46585dee765b8e583006706379c47156f17fa5f23f1e",
+    "calculations": {
+      "Thermostat::HeatKWh": [
+        "temp",
+        "gain"
+      ],
+      "Thermostat::NextC": [
+        "temp",
+        "gain",
+        "ambient"
+      ]
+    },
+    "parameters": {
+      "gain": [
+        0.5,
+        1.0,
+        2.0
+      ],
+      "ambient": [
+        0.0,
+        5.0,
+        10.0
+      ]
+    },
+    "steps": 12,
+    "maxAbsError": 0.0,
+    "timings": [
+      {
+        "importSeconds": 0.330312,
+        "nativeSeconds": 0.001789,
+        "cliSeconds": 3.685412
+      },
+      {
+        "importSeconds": 0.332814,
+        "nativeSeconds": 0.001969,
+        "cliSeconds": 3.794592
+      },
+      {
+        "importSeconds": 0.324153,
+        "nativeSeconds": 0.00188,
+        "cliSeconds": 3.88198
+      }
+    ],
+    "finals": [
+      {
+        "timestep": 12,
+        "substep": 1,
+        "run": 0,
+        "subset": 0,
+        "temp": 17.428879121431912,
+        "energy": 11.214798535719856
+      },
+      {
+        "timestep": 12,
+        "substep": 1,
+        "run": 0,
+        "subset": 1,
+        "temp": 18.14367765715177,
+        "energy": 9.906129428586288
+      },
+      {
+        "timestep": 12,
+        "substep": 1,
+        "run": 0,
+        "subset": 2,
+        "temp": 18.858476192871628,
+        "energy": 8.597460321452713
+      },
+      {
+        "timestep": 12,
+        "substep": 1,
+        "run": 0,
+        "subset": 3,
+        "temp": 19.046813899746127,
+        "energy": 15.176025272265683
+      },
+      {
+        "timestep": 12,
+        "substep": 1,
+        "run": 0,
+        "subset": 4,
+        "temp": 19.491773443169198,
+        "energy": 13.257769896671261
+      },
+      {
+        "timestep": 12,
+        "substep": 1,
+        "run": 0,
+        "subset": 5,
+        "temp": 19.93673298659227,
+        "energy": 11.339514521076863
+      },
+      {
+        "timestep": 12,
+        "substep": 1,
+        "run": 0,
+        "subset": 6,
+        "temp": 19.999604228451417,
+        "energy": 17.713531863716987
+      },
+      {
+        "timestep": 12,
+        "substep": 1,
+        "run": 0,
+        "subset": 7,
+        "temp": 20.237668056106294,
+        "energy": 15.30984391639295
+      },
+      {
+        "timestep": 12,
+        "substep": 1,
+        "run": 0,
+        "subset": 8,
+        "temp": 20.475731883761167,
+        "energy": 12.90615596906888
+      }
+    ]
+  }
+]

@@ -1,0 +1,4 @@
+steps = 5
+[states]
+charge = { initial = "initialWh", next = "Remaining" }
+unmet = { initial = 0.0, next = "Unserved" }

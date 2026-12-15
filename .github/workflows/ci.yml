@@ -30,6 +30,7 @@ jobs:
           - gds-sim
           - gds-continuous
           - gds-analysis
+          - gds-sysml
           - gds-interchange
           - gds-viz
           - gds-examples
@@ -37,6 +38,17 @@ jobs:
       - uses: actions/checkout@v6
       - uses: astral-sh/setup-uv@v7
       - run: uv sync --all-packages
+      - name: Prepare OpenSysML for the thermostat round trip
+        if: matrix.package == 'gds-sysml'
+        working-directory: ${{ runner.temp }}
+        run: |
+          curl -fsSL https://github.com/Open-MBEE/OpenSysML/releases/download/v0.13.0/sysml-linux-amd64.tar.gz -o sysml.tar.gz
+          echo "d62166d9d2757c5a0e7e0ce589d44e922f96b0ad71e211a7d56aa4fdce161740  sysml.tar.gz" | sha256sum --check
+          tar -xzf sysml.tar.gz sysml-linux-amd64
+          mkdir opensysml
+          mv sysml-linux-amd64 opensysml/sysml
+          opensysml/sysml -version
+          echo "$PWD/opensysml" >> "$GITHUB_PATH"
       - name: Run tests
         env:
           HYPOTHESIS_PROFILE: ci

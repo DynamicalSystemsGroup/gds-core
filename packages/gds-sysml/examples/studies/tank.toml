@@ -1,0 +1,4 @@
+steps = 6
+[states]
+volume = { initial = "initialL", next = "Stored" }
+spill = { initial = 0.0, next = "Spilled" }

@@ -29,6 +29,10 @@ Monorepo for the **Generalized Dynamical Systems** ecosystem — typed compositi
 
 ## Quick Start
 
+For a SysML-first simulation, try the experimental
+[OpenSysML thermostat study](packages/gds-sysml/README.md). It compares
+controller gains across weather scenarios and returns a separate SysML proposal.
+
 ```bash
 # Clone and install all packages (editable, workspace-linked)
 git clone https://github.com/DynamicalSystemsGroup/gds-core.git

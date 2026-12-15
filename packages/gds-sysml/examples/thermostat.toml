@@ -1,0 +1,7 @@
+steps = "steps"
+[states]
+temp = { initial = "initialC", next = "NextC" }
+energy = { initial = 0.0, add = "HeatKWh" }
+[parameters]
+gain = ["lowGain", "nominalGain", "highGain"]
+ambient = ["coldC", "mildC", "warmC"]

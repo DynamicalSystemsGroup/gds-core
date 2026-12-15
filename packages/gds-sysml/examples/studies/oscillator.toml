@@ -1,0 +1,4 @@
+steps = 24
+[states]
+position = { initial = "initialPosition", next = "Location" }
+velocity = { initial = 0.0, next = "Speed" }
