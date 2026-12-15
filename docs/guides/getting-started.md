@@ -8,7 +8,7 @@ A progressive 5-stage tutorial that teaches GDS fundamentals using a **thermosta
 - Install the required packages:
 
 ```bash
-pip install gds-framework gds-viz gds-control
+pip install gds-framework gds-viz gds-domains
 ```
 
 Or, if working from the monorepo:
@@ -23,7 +23,7 @@ uv sync --all-packages
 |-------|----------|
 | 1. Minimal Model | Entity, BoundaryAction, Mechanism, `>>` composition, GDSSpec |
 | 2. Feedback | Policy, `.loop()` temporal composition, parameters |
-| 3. DSL Shortcut | gds-control DSL: ControlModel, compile_model, compile_to_system |
+| 3. DSL Shortcut | gds_domains.control DSL: ControlModel, compile_model, compile_to_system |
 | 4. Verification & Viz | Generic checks (G-001..G-006), semantic checks, Mermaid visualization |
 | 5. Query API | SpecQuery: parameter influence, entity updates, causal chains |
 
@@ -203,7 +203,7 @@ Note the dashed arrow from Update Temperature back to Sensor -- this is the temp
 
 ## Stage 3 -- DSL Shortcut
 
-Rebuild the same thermostat using the **gds-control** DSL. Declare states, inputs, sensors, and controllers -- the compiler generates all types, spaces, entities, blocks, wirings, and the temporal loop automatically.
+Rebuild the same thermostat using the **gds_domains.control** DSL. Declare states, inputs, sensors, and controllers -- the compiler generates all types, spaces, entities, blocks, wirings, and the temporal loop automatically.
 
 **~15 lines of DSL vs ~60 lines of manual GDS construction.**
 
@@ -232,7 +232,7 @@ model = ControlModel(
             drives=["temperature"],
         ),
     ],
-    description="Thermostat built with the gds-control DSL",
+    description="Thermostat built with the gds_domains.control DSL",
 )
 
 spec = compile_model(model)       # -> GDSSpec
@@ -291,7 +291,7 @@ flowchart LR
 GDS provides two layers of verification:
 
 1. **Generic checks (G-001..G-006)** on `SystemIR` -- structural topology
-2. **Semantic checks (SC-001..SC-007)** on `GDSSpec` -- domain properties
+2. [**Semantic checks**](verification.md) on `GDSSpec` -- domain properties
 
 Plus three Mermaid diagram views of the compiled system.
 
@@ -416,7 +416,7 @@ You have built a complete GDS specification for a thermostat system, progressing
 
 1. **Minimal model** -- types, entity, two blocks, sequential composition
 2. **Feedback** -- policies, parameters, temporal loop
-3. **DSL** -- same system in 15 lines with `gds-control`
+3. **DSL** -- same system in 15 lines with `gds_domains.control`
 4. **Verification** -- structural and semantic checks, three diagram views
 5. **Query** -- static analysis of parameter influence and causal chains
 
@@ -448,7 +448,7 @@ uv run --package gds-examples pytest packages/gds-examples/tests/test_getting_st
 |------|---------|
 | [`stage1_minimal.py`](https://github.com/DynamicalSystemsGroup/gds-core/blob/main/packages/gds-examples/gds_examples/getting_started/stage1_minimal.py) | Minimal heater model |
 | [`stage2_feedback.py`](https://github.com/DynamicalSystemsGroup/gds-core/blob/main/packages/gds-examples/gds_examples/getting_started/stage2_feedback.py) | Feedback loop with policies |
-| [`stage3_dsl.py`](https://github.com/DynamicalSystemsGroup/gds-core/blob/main/packages/gds-examples/gds_examples/getting_started/stage3_dsl.py) | gds-control DSL version |
+| [`stage3_dsl.py`](https://github.com/DynamicalSystemsGroup/gds-core/blob/main/packages/gds-examples/gds_examples/getting_started/stage3_dsl.py) | gds_domains.control DSL version |
 | [`stage4_verify_viz.py`](https://github.com/DynamicalSystemsGroup/gds-core/blob/main/packages/gds-examples/gds_examples/getting_started/stage4_verify_viz.py) | Verification and visualization |
 | [`stage5_query.py`](https://github.com/DynamicalSystemsGroup/gds-core/blob/main/packages/gds-examples/gds_examples/getting_started/stage5_query.py) | SpecQuery API |
 | [`getting_started.py`](https://github.com/DynamicalSystemsGroup/gds-core/blob/main/packages/gds-examples/notebooks/getting_started.py) | Interactive marimo notebook |

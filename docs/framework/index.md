@@ -2,8 +2,8 @@
 
 [![PyPI](https://img.shields.io/pypi/v/gds-framework)](https://pypi.org/project/gds-framework/)
 [![Python](https://img.shields.io/pypi/pyversions/gds-framework)](https://pypi.org/project/gds-framework/)
-[![License](https://img.shields.io/github/license/DynamicalSystemsGroup/gds-framework)](https://github.com/DynamicalSystemsGroup/gds-framework/blob/main/LICENSE)
-[![CI](https://github.com/DynamicalSystemsGroup/gds-framework/actions/workflows/ci.yml/badge.svg)](https://github.com/DynamicalSystemsGroup/gds-framework/actions/workflows/ci.yml)
+[![License](https://img.shields.io/github/license/DynamicalSystemsGroup/gds-core)](https://github.com/DynamicalSystemsGroup/gds-core/blob/main/LICENSE)
+[![CI](https://github.com/DynamicalSystemsGroup/gds-core/actions/workflows/ci.yml/badge.svg)](https://github.com/DynamicalSystemsGroup/gds-core/actions/workflows/ci.yml)
 
 **Typed compositional specifications for complex systems**, grounded in [Generalized Dynamical Systems](https://doi.org/10.57938/e8d456ea-d975-4111-ac41-052ce73cb0cc) theory (Zargham & Shorish, 2022).
 

@@ -3,7 +3,7 @@
 ## Installation
 
 ```bash
-uv add gds-control
+uv add gds-domains
 # or: pip install gds-domains
 ```
 

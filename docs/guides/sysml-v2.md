@@ -1,16 +1,37 @@
 # SysML v2 interoperability
 
-GDS can project a specification into a SysML v2 architecture view for inspection
-by engineering tools. The experimental `gds_interchange.sysml` exporter produces
-text and a mapping/loss manifest. The thermostat export has passed the official
-Pilot validator; OpenSysML and repository-backed exchange remain untested.
+## Choose an integration path
 
+| Goal | Start here |
+|---|---|
+| Run an experiment and test a requirement | [OpenSysML thermostat study](sysml-simulation.md) |
+| Recover blocks, spaces and wires from a flat GDS export | [Import the structural view](#import-the-structural-view) |
+| Inspect the exporter and its limitations | [Structural export](#structural-export) |
+
+## Import the structural view
+
+Use the [simulation guide prerequisites](sysml-simulation.md#run-the-experiment).
+From the repository root, run the following command.
+
+```bash
+uv run --package gds-sysml python -m gds_sysml.structure \
+    docs/examples/sysml/thermostat.sysml
+```
+
+The workspace package reads the adjacent mapping manifest and builds a
+partial `GDSSpec`. The summary contains four blocks, four spaces and three
+forward wires. The manifest supplies names and roles. OpenSysML resolves
+the connection endpoints and payload types. Inspect the diagnostics for
+missing feedback and state transitions before interpreting the graph.
+
+## Structural export
+
+The experimental `gds_interchange.sysml` exporter produces SysML text and
+a mapping manifest. Its source is separate from the workspace importer.
 The exporter remains unmerged development work. The downloadable artifacts
 and validation evidence below are available for inspection, but generation
 requires a development checkout containing the exporter. It is not part of the
 published symbolic security releases.
-
-## What is available
 
 `spec_to_sysml` accepts a flat registry of atomic blocks and explicit wire
 mappings. It exports parts, forward ports, scalar payload definitions, and
@@ -33,7 +54,7 @@ records the versions, hashes, logs, and negative controls.
 |---|---|---|
 | GDS / `gds-interchange` | Generate a structural view and preserve mapping provenance | Experimental exporter exists |
 | Official SysML v2 Pilot | Parse, resolve references, and validate SysML against matching libraries | Thermostat accepted by a pinned version |
-| OpenSysML | An additional language implementation with validation, model inspection, execution, and client APIs | Candidate consumer; GDS compatibility untested |
+| OpenSysML | An additional language implementation with validation, model inspection, execution, and client APIs | v0.13.0 tested with the structural import and selected scalar calculations |
 | Flexo / MMS | Store engineering models in repositories with projects, branches, and revisions | Proposed GDS exchange target |
 | SysML v2 Web Modeler | Edit and render models through a SysML v2 API-backed service | Proposed consumer; GDS exchange untested |
 | Eclipse SysON | An alternative SysML v2 modeling environment | Import/export capabilities must be checked for a chosen release |
@@ -56,7 +77,7 @@ A possible workflow is:
 flowchart LR
     G["GDS specification"] --> E["SysML text + mapping manifest"]
     E --> P["Pilot validation: thermostat tested"]
-    E -.-> O["OpenSysML validation and inspection: proposed"]
+    E --> O["OpenSysML validation and inspection"]
     P -.-> R["Versioned model repository: proposed"]
     O -.-> R
     R -.-> V["Engineering editor and views: proposed"]
@@ -78,8 +99,8 @@ elements separately from the original text.
   composition and reusable definition/usage mappings need further design.
 - **Identity:** generated identifiers are snapshot-local. They are not stable
   repository element identities, so edits cannot yet be reliably synchronized.
-- **Direction:** there is no SysML importer, round-trip editing, API
-  synchronization, or demonstrated simulation equivalence.
+- **Direction:** the importer supports the flat GDS projection. General round-trip
+  editing and API synchronization remain untested.
 
 OpenSysML documents repository comparison and synchronization through its
 [CLI](https://opensysml.org/reference/cli/). These operate on element identities;
@@ -87,18 +108,12 @@ transport support alone does not solve GDS identity or semantic mapping.
 The [SysML v2 API reference implementation](https://github.com/Systems-Modeling/SysML-v2-API-Services)
 is a separate integration boundary from the textual language.
 
-## Next acceptance gates
+## Remaining work
 
-1. Pin an OpenSysML version and its compatible libraries. Load the unchanged
-   thermostat and both negative-control files; retain diagnostics and hashes.
-2. Inspect the four parts and all three connection endpoint pairs. Compare them
-   with the GDS manifest and the recorded Pilot result.
-3. Test a repository import on a separate branch, preserving source text,
-   manifest, source revision, and validation evidence. Check identity and
-   revision behavior before attempting synchronization.
-4. Define a selected reverse mapping only after structural exchange works.
-   Executable analysis additionally requires explicit units, time contracts,
-   supported functions, and behavior-equivalence tests.
+Test repository identity and revision handling on an isolated branch before
+attempting synchronization. Preserve the original source, manifest and
+validation evidence. Additional executable models need explicit units,
+time contracts and comparisons with independent reference calculations.
 
 The [comparison study](../research/sysml-v2-overlap.md) explains the underlying
 mapping choices. Use the existing [OWL bridge](../owl/index.md) when RDF,

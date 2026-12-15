@@ -5,6 +5,11 @@
 
 Monorepo for the **Generalized Dynamical Systems** ecosystem — typed compositional specifications for complex systems, grounded in [GDS theory](https://doi.org/10.57938/e8d456ea-d975-4111-ac41-052ce73cb0cc) (Zargham & Shorish, 2022).
 
+[Build your first model](docs/guides/getting-started.md) ·
+[Choose a package](docs/packages/index.md) ·
+[Run a SysML study](docs/guides/sysml-simulation.md) ·
+[Contribute](CONTRIBUTING.md)
+
 ## Packages
 
 | Package | PyPI | Description |
@@ -42,8 +47,8 @@ uv sync --all-packages
 # Run tests for a specific package
 uv run --package gds-framework pytest packages/gds-framework/tests -v
 
-# Run all tests
-uv run --package gds-framework pytest packages/gds-framework/tests packages/gds-viz/tests packages/gds-interchange/tests packages/gds-owl/tests packages/gds-proof/tests packages/gds-domains/tests packages/gds-games/tests packages/gds-stockflow/tests packages/gds-control/tests packages/gds-software/tests packages/gds-business/tests packages/gds-symbolic/tests packages/gds-sim/tests packages/gds-continuous/tests packages/gds-analysis/tests packages/gds-psuu/tests packages/gds-examples/tests -v
+# Run each package in its own process to avoid test module collisions
+uv run --package gds-domains pytest packages/gds-domains/tests -v
 
 # Lint & format
 uv run ruff check packages/

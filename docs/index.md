@@ -8,7 +8,7 @@ GDS gives you a composition algebra for modeling complex systems — from epidem
 
 | | |
 |---|---|
-| **[Start Here](tutorials/getting-started.md)** | New to GDS? Follow the hands-on tutorial to build your first model in minutes. |
+| **[Build a thermostat](guides/getting-started.md)** | New to GDS? Follow the hands-on tutorial to build your first model in minutes. |
 | **[Learning Path](examples/learning-path.md)** | Work through seven example models in recommended order, from simple to complex. |
 | **[Choosing a DSL](guides/choosing-a-dsl.md)** | Compare the domain packages and pick the right one for your problem. |
 | **[Rosetta Stone](guides/rosetta-stone.md)** | See the same problem modeled with stockflow, control, and game theory DSLs side by side. |
@@ -25,6 +25,7 @@ GDS gives you a composition algebra for modeling complex systems — from epidem
 | Understand specification vs execution | [Concepts](concepts/specification-vs-execution.md) |
 | Bridge `GDSSpec` structures to runtime models | [gds-analysis](analysis/index.md) |
 | Sweep or optimize parameters | [Parameter Sweep](guides/parameter-sweep.md) |
+| Run a SysML experiment and review a proposed gain | [OpenSysML thermostat study](guides/sysml-simulation.md) |
 | Exchange a structural model with SysML v2 tools | [SysML v2 Interoperability](guides/sysml-v2.md) (experimental) |
 
 ## Interactive Notebooks
@@ -52,6 +53,7 @@ names, import paths, and how the pieces fit together.
 | [`gds-viz`](viz/index.md) | `gds_viz` | Mermaid diagrams + [phase portraits](viz/index.md) `[phase]` |
 | [`gds-interchange`](owl/index.md) | `gds_interchange.owl` | OWL/SHACL/SPARQL export for formal representability |
 
+The [OpenSysML study](guides/sysml-simulation.md) uses a separate executable model.
 Development work also includes an experimental
 [SysML v2 structural exporter](guides/sysml-v2.md). Its thermostat artifact has
 passed the official Pilot validator. This does not establish behavioral

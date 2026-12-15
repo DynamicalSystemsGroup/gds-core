@@ -1,5 +1,9 @@
 # Quick Start
 
+Install [gds-framework](install.md) and run the Python blocks in order.
+This example checks the wiring of a susceptible, infected and recovered
+(SIR) model. It does not simulate an epidemic.
+
 ## Define Blocks
 
 Every block has a **name**, an **interface** (typed ports), and a **role** that constrains its port layout.
@@ -20,12 +24,23 @@ policy = Policy(
     ),
 )
 
-update_s = Mechanism(
-    name="Update Susceptible",
-    interface=interface(forward_in=["Susceptible Delta"]),
-    updates=[("Susceptible", "count")],
-)
+def update_count(group):
+    return Mechanism(
+        name=f"Update {group}",
+        interface=interface(
+            forward_in=[f"{group} Delta"],
+            forward_out=[f"{group} Count"],
+        ),
+        updates=[(group, "count")],
+    )
+
+
+update_s = update_count("Susceptible")
+update_i = update_count("Infected")
+update_r = update_count("Recovered")
 ```
+
+Each mechanism receives the change for one group and exposes its updated count.
 
 ## Compose
 
@@ -45,6 +60,8 @@ report = verify(ir)
 print(f"{report.checks_passed}/{report.checks_total} checks passed")
 ```
 
+Expect `18/18 checks passed`. These checks cover the compiled structure.
+
 ## Four Composition Operators
 
 | Operator | Name | Direction | Use Case |
@@ -58,4 +75,4 @@ print(f"{report.checks_passed}/{report.checks_total} checks passed")
 
 - [Architecture](../guide/architecture.md) — understand the two-layer design
 - [Blocks & Roles](../guide/blocks.md) — role constraints and composition
-- [Examples](https://dynamicalsystemsgroup.github.io/gds-examples) — six complete tutorial models
+- [Examples](../../examples/learning-path.md) — follow the example sequence
