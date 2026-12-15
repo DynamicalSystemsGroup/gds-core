@@ -25,7 +25,7 @@ The GDS ecosystem is a family of composable packages for specifying, visualizing
 An experimental development exporter at `gds_interchange.sysml` projects flat
 GDS architectures into SysML v2 text with a mapping/loss manifest. See
 [SysML v2 interoperability](../guides/sysml-v2.md) for recorded Pilot validation,
-unsupported semantics, and the untested OpenSysML and repository integrations.
+the OpenSysML import and limitations on repository exchange.
 Use the [package map](../packages/index.md) for current installation choices.
 
 ## Dependency Graph

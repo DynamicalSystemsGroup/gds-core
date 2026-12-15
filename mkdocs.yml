@@ -60,7 +60,7 @@ plugins:
           - {framework/index.md: "Core engine — blocks, composition algebra, compiler, verification"}
           - {framework/quick-reference.md: "Cheat sheet for types, blocks, composition, and verification"}
           - {framework/getting-started/install.md: "Installation for users and developers"}
-          - {framework/getting-started/quickstart.md: "Build a thermostat spec in 5 minutes"}
+          - {framework/getting-started/quickstart.md: "Compose and verify a three-compartment SIR model"}
           - framework/guide/*.md
         Visualization (gds-viz):
           - {viz/index.md: "Mermaid diagram renderers for GDS specifications"}
@@ -108,6 +108,7 @@ plugins:
           - guides/real-world-patterns.md
           - guides/troubleshooting.md
           - guides/interoperability.md
+          - {guides/sysml-simulation.md: "Run a thermostat parameter search and check its SysML requirement"}
           - {guides/sysml-v2.md: "Experimental SysML structural export, recorded Pilot validation, and OpenSysML integration boundaries"}
           - examples/sysml/README.md
           - examples/sysml/validation/README.md
@@ -199,6 +200,23 @@ markdown_extensions:
 
 nav:
   - Home: index.md
+  - Learn:
+      - Build a Thermostat: guides/getting-started.md
+      - Choose a Learning Path: tutorials/getting-started.md
+      - Choosing a DSL: guides/choosing-a-dsl.md
+      - Rosetta Stone: guides/rosetta-stone.md
+      - Learning Path: examples/learning-path.md
+      - Examples Overview: examples/index.md
+      - Models:
+          - SIR Epidemic: examples/examples/sir-epidemic.md
+          - Thermostat PID: examples/examples/thermostat.md
+          - Lotka-Volterra: examples/examples/lotka-volterra.md
+          - Prisoner's Dilemma: examples/examples/prisoners-dilemma.md
+          - Insurance Contract: examples/examples/insurance.md
+          - Crosswalk Problem: examples/examples/crosswalk.md
+          - Evolution of Trust: examples/examples/evolution-of-trust.md
+      - Building Models: examples/building-models.md
+      - Feature Matrix: examples/feature-matrix.md
   - Packages:
       - Overview: packages/index.md
       - Simulation & Analysis: packages/simulation-analysis.md
@@ -294,24 +312,8 @@ nav:
       - Overview: concepts/index.md
       - Specification vs Execution: concepts/specification-vs-execution.md
       - Simulation and Analysis Stack: concepts/simulation-analysis-stack.md
-  - Learn:
-      - Start Here: tutorials/getting-started.md
-      - Getting Started Guide: guides/getting-started.md
-      - Choosing a DSL: guides/choosing-a-dsl.md
-      - Rosetta Stone: guides/rosetta-stone.md
-      - Learning Path: examples/learning-path.md
-      - Examples Overview: examples/index.md
-      - Models:
-          - SIR Epidemic: examples/examples/sir-epidemic.md
-          - Thermostat PID: examples/examples/thermostat.md
-          - Lotka-Volterra: examples/examples/lotka-volterra.md
-          - Prisoner's Dilemma: examples/examples/prisoners-dilemma.md
-          - Insurance Contract: examples/examples/insurance.md
-          - Crosswalk Problem: examples/examples/crosswalk.md
-          - Evolution of Trust: examples/examples/evolution-of-trust.md
-      - Building Models: examples/building-models.md
-      - Feature Matrix: examples/feature-matrix.md
   - How-To Guides:
+      - Simulate a SysML Model: guides/sysml-simulation.md
       - Simulation: guides/simulation.md
       - Parameter Sweep: guides/parameter-sweep.md
       - Verification: guides/verification.md

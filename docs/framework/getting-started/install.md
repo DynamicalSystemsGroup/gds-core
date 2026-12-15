@@ -28,9 +28,5 @@ print(gds.__version__)
 
 ## Development Setup
 
-```bash
-git clone https://github.com/DynamicalSystemsGroup/gds-framework.git
-cd gds-framework
-uv sync
-uv run pytest tests/ -v
-```
+Use the [workspace contributor guide](https://github.com/DynamicalSystemsGroup/gds-core/blob/dev/CONTRIBUTING.md)
+for setup and test commands. The framework lives under `packages/gds-framework`.

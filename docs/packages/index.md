@@ -40,6 +40,7 @@ graph TD
 | Use a domain vocabulary | [Choosing a DSL](../guides/choosing-a-dsl.md) | `gds-domains.*` |
 | Render diagrams | [Visualization](../viz/index.md) | `gds-viz` |
 | Export OWL, SHACL, or SPARQL | [OWL](../owl/index.md) | `gds-interchange` |
+| Run an OpenSysML experiment | [Thermostat study](../guides/sysml-simulation.md) | `gds-sysml` (workspace) |
 | Inspect a SysML v2 architecture view | [SysML v2 interoperability](../guides/sysml-v2.md) (experimental development work) | `gds_interchange.sysml` |
 | Run discrete-time simulations | [Simulation](../sim/index.md) | `gds-sim` |
 | Run ODE simulations | [Continuous-Time](../continuous/index.md) | `gds-continuous` |

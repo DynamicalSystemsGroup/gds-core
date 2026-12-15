@@ -3,19 +3,19 @@
 ## Installation
 
 ```bash
-pip install gds-domains[games]
+pip install "gds-domains[games]"
 ```
 
 Or with [uv](https://docs.astral.sh/uv/):
 
 ```bash
-uv add gds-games
+uv add "gds-domains[games]"
 ```
 
 ## Requirements
 
 - Python 3.12 or later
-- [gds-framework](https://pypi.org/project/gds-framework/) >= 0.1 (installed automatically)
+- [gds-framework](https://pypi.org/project/gds-framework/) >= 0.3 (installed automatically)
 - [pydantic](https://docs.pydantic.dev/) >= 2.10
 - [typer](https://typer.tiangolo.com/) >= 0.15 (for CLI)
 - [jinja2](https://jinja.palletsprojects.com/) >= 3.1 (for reports)

@@ -82,10 +82,10 @@ The manifest's `validation` field describes generation-time status. Exporting
 alone does not invoke a validator, so that field remains unchanged; subsequent
 validation belongs in a separate record associated with the artifact hash.
 
-The next gate is to load the same file and negative controls in a pinned
-OpenSysML version, compare diagnostics, and inspect the four parts and three
-connection endpoints. OpenSysML, repository synchronization, and reverse import
-remain untested integrations.
+The [workspace importer](../../guides/sysml-v2.md#import-the-structural-view)
+resolved all three endpoint pairs with OpenSysML v0.13.0. The
+[executable thermostat](../../guides/sysml-simulation.md) is a separate
+proportional controller. Repository synchronization remains untested.
 
 See the [SysML interoperability guide](../../guides/sysml-v2.md) for the tool
 roles and next steps, and the [comparison study](../../research/sysml-v2-overlap.md)

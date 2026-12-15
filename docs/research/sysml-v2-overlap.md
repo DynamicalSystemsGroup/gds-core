@@ -76,7 +76,18 @@ A successful spike would provide a small `.sysml` artifact, mapping/loss manifes
 
 ## Verification and open questions
 
-The original study was based on source/document inspection. Subsequent implementation and the [recorded Pilot validation](../examples/sysml/validation/README.md) establish one structural export accepted by the official validator. OpenSysML validation, runtime equivalence, reverse import, and repository synchronization have not been tested. Outstanding decisions: target engineering tool, whether architecture exchange or executable analysis matters first, required quantity/unit coverage, and whether model editing must round-trip. These determine the mapping scope; the first export proposal can proceed as a disposable experiment without assuming all four answers.
+The original study used source and documentation inspection. Since then,
+the [Pilot validation record](../examples/sysml/validation/README.md) has
+documented acceptance of the flat thermostat export. The
+[structural importer](../guides/sysml-v2.md#import-the-structural-view)
+recovers its three forward connections. A separate
+[OpenSysML simulation study](../guides/sysml-simulation.md) checks a
+proportional controller against a comfort requirement.
+
+Open questions include quantity and unit coverage, model identity across
+revisions and the semantics required for round-trip editing. Agreement on
+the example trajectories does not establish general runtime equivalence.
+Repository synchronization remains untested.
 
 [pilot]: https://github.com/Systems-Modeling/SysML-v2-Pilot-Implementation/tree/5cca16d846016e62bb1e54e0e50e675254a022ef
 [release]: https://github.com/Systems-Modeling/SysML-v2-Release/blob/master/README.md
