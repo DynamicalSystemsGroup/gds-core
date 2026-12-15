@@ -2,6 +2,14 @@ name: Docs
 
 on:
   workflow_dispatch:
+  pull_request:
+    branches: [dev, main]
+    paths:
+      - "docs/**"
+      - "mkdocs.yml"
+      - "packages/**"
+      - "pyproject.toml"
+      - ".github/workflows/docs.yml"
   push:
     branches: [main]
     paths:
@@ -12,11 +20,9 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
-  group: pages
+  group: docs-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -28,10 +34,16 @@ jobs:
       - run: uv sync --all-packages --group docs
       - run: uv run mkdocs build --strict
       - uses: actions/upload-pages-artifact@v5
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         with:
           path: site
 
   deploy:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
     needs: build
     runs-on: ubuntu-latest
     environment:

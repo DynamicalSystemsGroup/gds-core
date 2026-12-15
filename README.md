@@ -52,12 +52,16 @@ uv run ruff format --check packages/
 
 ## Development
 
+Start ordinary work from `dev` and target `dev` in pull requests. See the
+[branching workflow](CONTRIBUTING.md#branching-workflow) for releases, hotfixes
+and how to bring production changes back into development.
+
 This is a [uv workspace](https://docs.astral.sh/uv/concepts/workspaces/) monorepo. All packages are developed together with shared tooling:
 
 - **Linting/formatting**: Ruff (configured at root, line-length 88)
 - **Testing**: pytest per-package
 - **Docs**: Unified MkDocs Material site
-- **CI**: GitHub Actions matrix across all packages
+- **CI**: Package test matrix on pushes and pull requests to `dev` and `main`
 - **Publishing**: Tag-based per-package PyPI publishing (`gds-framework/v0.3.1`)
 
 ## Documentation
